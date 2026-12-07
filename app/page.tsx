@@ -34,6 +34,7 @@ import { getNewsColor } from "@/utils/newsUtils";
 import Loader from "@/components/Loader";
 import PulseVisual from '@/components/common/Hero'
 const heroImage = "/images/banner2.png";
+import SafetyCountdown from "@/components/safety/SafetyCountdown";
 
 import { apps } from "@/utils/dataUtils";
 import Image from "next/image";
@@ -105,12 +106,12 @@ export function IntranetHome() {
     <SingleLayout>
       <main className="overflow-hidden text-[#17223b] w-full">
         
-        <section
+        {/* <section
           id="accueil"
           className="relative z-10 mx-auto grid max-w-[1320px] gap-8 px-5 pb-9 pt-8 sm:px-8 lg:grid-cols-[1.05fr_.95fr] lg:px-12 lg:pb-14 lg:pt-16"
         >
           <div className="relative isolate overflow-hidden">
-            {/* Background SVG décoratif */}
+          
             <svg
               aria-hidden="true"
               className="pointer-events-none absolute -right-20 -top-24 -z-10 h-[520px] w-[520px] text-[#079bc2]/10"
@@ -152,7 +153,7 @@ export function IntranetHome() {
               />
             </svg>
 
-            {/* Petites formes décoratives */}
+         
             <svg
               aria-hidden="true"
               className="pointer-events-none absolute -left-10 bottom-0 -z-10 h-48 w-48 text-[#5670b9]/10"
@@ -176,7 +177,7 @@ export function IntranetHome() {
               <circle cx="155" cy="126" r="3" fill="currentColor" />
             </svg>
 
-            {/* Points décoratifs */}
+          
             <div
               aria-hidden="true"
               className="pointer-events-none absolute right-[18%] top-20 -z-10 grid grid-cols-5 gap-3 opacity-30"
@@ -189,15 +190,14 @@ export function IntranetHome() {
               ))}
             </div>
 
-            {/* Contenu */}
             <div className="flex flex-col justify-center animate-[fadeUp_.7s_ease-out_both]">
-              {/* Badge */}
+          
               <div className="mb-5 flex w-fit items-center gap-2 rounded-full bg-white/80 px-3.5 py-2 text-xs font-bold text-[#5670b9] ring-1 ring-[#e8edf6] backdrop-blur-sm">
                 <span className="size-2 rounded-full bg-[#5fc5a2]" />
                 Tout est là, au même endroit
               </div>
 
-              {/* Titre */}
+            
               <h1 className="max-w-[620px] text-3xl font-extrabold leading-[1.08] tracking-[-0.055em] text-[#16233b] sm:text-5xl">
                 Bonjour{" "}
                 <span className="text-[#5670b9]">
@@ -208,13 +208,13 @@ export function IntranetHome() {
                 <span className="text-[#079bc2]">on avance ensemble.</span>
               </h1>
 
-              {/* Description */}
+            
               <p className="mt-6 max-w-[530px] text-base leading-7 text-[#748097]">
                 Votre espace pour rester informée, trouver vos outils et faire
                 avancer vos projets simplement.
               </p>
 
-              {/* Recherche */}
+        
               <div className="relative mt-8 max-w-[500px]">
                 <Search
                   aria-hidden="true"
@@ -232,7 +232,7 @@ export function IntranetHome() {
           </div>
 
           <div className="group relative min-h-[320px] overflow-hidden rounded-0 bg-[#102d4f] shadow-[0_20px_55px_rgba(26,61,96,.2)] animate-[fadeUp_.7s_.12s_ease-out_both] lg:min-h-[390px]">
-            {/* Image */}
+          
             <Image
               src={heroImage}
               width={800}
@@ -241,10 +241,10 @@ export function IntranetHome() {
               className="absolute inset-0 size-full object-cover object-center opacity-80 transition duration-700 group-hover:scale-105"
             />
 
-            {/* Overlay */}
+          
             <div className="absolute inset-0 bg-gradient-to-b from-[#102d4f]/20 via-[#102d4f]/20 to-[#102d4f]/95" />
 
-            {/* Contenu */}
+           
             <div className="relative z-10 flex min-h-[320px] flex-col justify-between p-6 sm:p-8 lg:min-h-[390px] lg:p-10">
               <div className="flex items-center justify-between">
                 <span className="rounded-full bg-white/90 px-3.5 py-1.5 text-xs font-bold text-[#167c97] shadow-sm backdrop-blur-sm">
@@ -271,7 +271,18 @@ export function IntranetHome() {
               </div>
             </div>
           </div>
-        </section>
+        </section> */}
+
+
+   <div className="relative z-10 mx-auto mb-10 max-w-full px-12 sm:px-12 lg:px-12">
+
+        <SafetyCountdown day={22} month={12} year={2026}
+   
+        startDate={{ day: 4, month: 12, year: 2026 }}
+        />
+
+     </div>   
+{/* <SafetyCountdown eventDate="2026-06-25" /> */}
       
 
         {/* Accès rapides */}
