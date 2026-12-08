@@ -157,7 +157,15 @@ const COMMITMENTS: CommitmentItem[] = [
 
 /* ------------------------------------------------------------- cercle de progression */
 
-function ProgressRing({ pct, centerTop, centerBottom, ready }: ProgressRingProps) {
+
+const round = (value: number) => Number(value.toFixed(3));
+
+function ProgressRing({
+  pct,
+  centerTop,
+  centerBottom,
+  ready,
+}: ProgressRingProps) {
   const size = 172;
   const radius = 52;
   const circumference = 2 * Math.PI * radius;
@@ -168,7 +176,9 @@ function ProgressRing({ pct, centerTop, centerBottom, ready }: ProgressRingProps
       className="relative shrink-0"
       style={{ width: size, height: size }}
       role="img"
-      aria-label={`${centerTop} ${centerBottom}, ${Math.round(pct * 100)} % du décompte écoulé`}
+      aria-label={`${centerTop} ${centerBottom}, ${Math.round(
+        pct * 100
+      )} % du décompte écoulé`}
     >
       <svg viewBox="0 0 120 120" className="h-full w-full -rotate-90">
         <defs>
@@ -180,10 +190,12 @@ function ProgressRing({ pct, centerTop, centerBottom, ready }: ProgressRingProps
 
         {Array.from({ length: 10 }).map((_, index) => {
           const angle = (index / 10) * 2 * Math.PI;
-          const x1 = 60 + Math.cos(angle) * 58;
-          const y1 = 60 + Math.sin(angle) * 58;
-          const x2 = 60 + Math.cos(angle) * 55.5;
-          const y2 = 60 + Math.sin(angle) * 55.5;
+
+          const x1 = round(60 + Math.cos(angle) * 58);
+          const y1 = round(60 + Math.sin(angle) * 58);
+
+          const x2 = round(60 + Math.cos(angle) * 55.5);
+          const y2 = round(60 + Math.sin(angle) * 55.5);
 
           return (
             <line
@@ -199,7 +211,15 @@ function ProgressRing({ pct, centerTop, centerBottom, ready }: ProgressRingProps
           );
         })}
 
-        <circle cx="60" cy="60" r={radius} fill="none" stroke="#E4ECF7" strokeWidth="9" />
+        <circle
+          cx="60"
+          cy="60"
+          r={radius}
+          fill="none"
+          stroke="#E4ECF7"
+          strokeWidth="9"
+        />
+
         <circle
           cx="60"
           cy="60"
@@ -210,7 +230,9 @@ function ProgressRing({ pct, centerTop, centerBottom, ready }: ProgressRingProps
           strokeLinecap="round"
           strokeDasharray={circumference}
           strokeDashoffset={dashOffset}
-          style={{ transition: "stroke-dashoffset 1.6s cubic-bezier(.22,.8,.25,1)" }}
+          style={{
+            transition: "stroke-dashoffset 1.6s cubic-bezier(.22,.8,.25,1)",
+          }}
         />
       </svg>
 
@@ -218,11 +240,15 @@ function ProgressRing({ pct, centerTop, centerBottom, ready }: ProgressRingProps
         <span className="text-[2.45rem] font-extrabold leading-none tracking-tight text-[#0A2666] tabular-nums">
           {centerTop}
         </span>
-        <span className="mt-1.5 text-[13px] font-medium text-slate-500">{centerBottom}</span>
+
+        <span className="mt-1.5 text-[13px] font-medium text-slate-500">
+          {centerBottom}
+        </span>
       </div>
     </div>
   );
 }
+
 
 /* ------------------------------------------------------------------ composant */
 

@@ -279,6 +279,7 @@ export function IntranetHome() {
         <SafetyCountdown day={22} month={12} year={2026}
    
         startDate={{ day: 4, month: 12, year: 2026 }}
+        imageSrc="/images/safet_y.png"
         />
 
      </div>   
