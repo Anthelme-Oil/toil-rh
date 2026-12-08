@@ -1,3 +1,4 @@
+
 name: Deploy Production
 
 on:
@@ -18,8 +19,7 @@ jobs:
         uses: actions/checkout@v4
 
       # ============================================================
-      # 2. Vérification + installation + build
-      #    Aucune modification de /var/www/toil-portail ici
+      # 2. Build et vérification en local
       # ============================================================
       - name: Build et vérification
         run: |
@@ -28,46 +28,50 @@ jobs:
           export NVM_DIR="$HOME/.nvm"
           [ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"
 
-          echo "=== Vérification de l'environnement ==="
+          echo "=== Environnement ==="
           node -v
           npm -v
           pm2 -v
 
-          echo "=== Installation des dépendances ==="
+          echo "=== Installation ==="
           npm install
 
           echo "=== Build Next.js ==="
           npm run build
 
-          echo "=== Build terminé avec succès ==="
+          echo "=== Build réussi ==="
 
       # ============================================================
-      # 3. Déploiement
-      #    Cette étape n'est exécutée que si le build précédent
-      #    est réussi
+      # 3. Déploiement sans suppression des anciens fichiers
       # ============================================================
-      - name: Déployer vers /var/www/toil-portail
+      - name: Déployer sans supprimer les données existantes
         run: |
           set -e
 
-          echo "=== Préparation du dossier de production ==="
+          DEPLOY_DIR="/var/www/toil-portail"
 
-          mkdir -p /var/www/toil-portail
+          echo "=== Préparation du dossier ==="
+
+          mkdir -p "$DEPLOY_DIR"
+          mkdir -p "$DEPLOY_DIR/public/uploads"
+
+          echo "=== Synchronisation additive ==="
 
           rsync -av \
-            --delete \
-            --exclude='.git' \
+            --exclude='.git/' \
             --exclude='.env' \
-            --exclude='.env.local' \
-            --exclude='node_modules' \
-            . /var/www/toil-portail/
+            --exclude='.env.*' \
+            --exclude='node_modules/' \
+            --exclude='/public/uploads/' \
+            . "$DEPLOY_DIR/"
 
-          echo "=== Fichiers déployés avec succès ==="
+          echo "=== Synchronisation terminée ==="
+          echo "Aucune suppression automatique effectuée."
 
       # ============================================================
-      # 4. Installation production + redémarrage
+      # 4. Installation et redémarrage
       # ============================================================
-      - name: Installation et redémarrage de l'application
+      - name: Installation et redémarrage PM2
         run: |
           set -e
 
@@ -76,13 +80,14 @@ jobs:
 
           cd /var/www/toil-portail
 
-          echo "=== Installation des dépendances production ==="
+          echo "=== Installation production ==="
           npm install
 
-          echo "=== Redémarrage PM2 ==="
-          pm2 restart toil-portail || pm2 start npm --name "toil-portail" -- start
+          echo "=== Redémarrage application ==="
+          pm2 restart toil-portail || \
+            pm2 start npm --name "toil-portail" -- start
 
           echo "=== Sauvegarde PM2 ==="
           pm2 save
 
-          echo "=== Déploiement terminé avec succès ==="
+          echo "=== Déploiement terminé ==="
