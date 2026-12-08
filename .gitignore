@@ -46,6 +46,4 @@ next-env.d.ts
 
 backup_toil_db.sql
 /public/uploads
-/public/icons
-/public/applications
-/public/video
+# /public/video
